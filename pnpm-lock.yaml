@@ -223,8 +223,8 @@ importers:
         specifier: 0.10.0
         version: 0.10.0
       create-typescript-app:
-        specifier: 2.90.1
-        version: 2.90.1(bingo-systems@0.10.2)(typescript@5.9.3)
+        specifier: 2.91.0
+        version: 2.91.0(bingo-systems@0.10.2)(typescript@5.9.3)
       cspell:
         specifier: 10.7.0
         version: 10.7.0
@@ -1394,9 +1394,6 @@ packages:
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
 
-  '@types/parse-path@7.0.3':
-    resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
-
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
@@ -1724,8 +1721,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  create-typescript-app@2.90.1:
-    resolution: {integrity: sha512-E8AM/S9GrHA9gm98ltevivle4Sf5UPZxjwPI63hUpGLGszNt+J8K/KIroBbQxWTbg7SHgyCqENjugk221nzfNA==}
+  create-typescript-app@2.91.0:
+    resolution: {integrity: sha512-+bGxEOYfaR4/nAgJRb8OIJI1ayXJOS8R6r7CoNOHORwYW/4Bw4WVT+haA5O0c0tYu4/BIeBkEYRQ+l98+qK8ZA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -2202,14 +2199,8 @@ packages:
   git-hooks-list@4.2.1:
     resolution: {integrity: sha512-WNvqJjOxxs/8ZP9+DWdwWJ7cDsd60NHf39XnD82pDVrKO5q7xfPqpkK6hwEAmBa/ZSEE4IOoR75EzbbIuwGlMw==}
 
-  git-up@8.1.1:
-    resolution: {integrity: sha512-FDenSF3fVqBYSaJoYy1KSc2wosx0gCvKP+c+PRBht7cAaiCeQlBtfBDX9vgnNOHmdePlSFITVcn4pFfcgNvx3g==}
-
   git-up@9.0.0:
     resolution: {integrity: sha512-fWZCHJLfTUT27z8R3Sz4eBiD91oIqHjUIRdH4I+Rl7SyN6Wt3r2Q2SvUQVsueLwjJFBe47J5u0ndnYqYtl/VxQ==}
-
-  git-url-parse@16.1.0:
-    resolution: {integrity: sha512-cPLz4HuK86wClEW7iDdeAKcCVlWXmrLpb2L+G9goW0Z1dtpNS6BXXSOckUTlJT/LDQViE1QZKstNORzHsLnobw==}
 
   git-url-parse@17.0.0:
     resolution: {integrity: sha512-S14YxdqBBTngZy0tQUMYqncr+l+OE3Y48KTvXHaxjB4Pha2FtH4Z5Aux/QeoWTqm4zj9JX6Qn46R4eZiLB+McA==}
@@ -2920,10 +2911,6 @@ packages:
 
   parse-url@11.2.1:
     resolution: {integrity: sha512-q0EmJAKknPTDYvkJ9rW2cD/Y03YdKp6xrQnZlwPQp84h0q7DRT2JTT7lP3mGSzt3v4sUpag6/4yyEMImk5uxuw==}
-    engines: {node: '>=14.13.0'}
-
-  parse-url@9.2.0:
-    resolution: {integrity: sha512-bCgsFI+GeGWPAvAiUv63ZorMeif3/U0zaXABGJbOWt5OH2KCaPHF6S+0ok4aqM9RuIPGyZdx9tR9l13PsW4AYQ==}
     engines: {node: '>=14.13.0'}
 
   parse5-htmlparser2-tree-adapter@7.1.0:
@@ -4598,8 +4585,6 @@ snapshots:
 
   '@types/normalize-package-data@2.4.4': {}
 
-  '@types/parse-path@7.0.3': {}
-
   '@types/unist@3.0.3': {}
 
   '@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
@@ -4943,7 +4928,7 @@ snapshots:
       '@simple-libs/stream-utils': 2.0.0
       argue-cli: 3.2.1
 
-  create-typescript-app@2.90.1(bingo-systems@0.10.2)(typescript@5.9.3):
+  create-typescript-app@2.91.0(bingo-systems@0.10.2)(typescript@5.9.3):
     dependencies:
       '@prettier/sync': 0.6.1(prettier@3.10.0)
       '@typescript-eslint/typescript-estree': 8.76.0(typescript@5.9.3)
@@ -4954,7 +4939,7 @@ snapshots:
       cached-factory: 0.3.0
       cspell-populate-words: 0.3.1
       execa: 10.2.1
-      git-url-parse: 16.1.0
+      git-url-parse: 17.0.0
       github-default-labels: 0.1.1
       html-to-text: 10.0.1
       image-size: 2.1.0
@@ -5614,19 +5599,10 @@ snapshots:
 
   git-hooks-list@4.2.1: {}
 
-  git-up@8.1.1:
-    dependencies:
-      is-ssh: 1.4.1
-      parse-url: 9.2.0
-
   git-up@9.0.0:
     dependencies:
       is-ssh: 1.4.1
       parse-url: 11.2.1
-
-  git-url-parse@16.1.0:
-    dependencies:
-      git-up: 8.1.1
 
   git-url-parse@17.0.0:
     dependencies:
@@ -6520,11 +6496,6 @@ snapshots:
 
   parse-url@11.2.1:
     dependencies:
-      parse-path: 7.1.0
-
-  parse-url@9.2.0:
-    dependencies:
-      '@types/parse-path': 7.0.3
       parse-path: 7.1.0
 
   parse5-htmlparser2-tree-adapter@7.1.0:
