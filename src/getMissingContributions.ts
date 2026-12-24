@@ -7,7 +7,7 @@ export function getMissingContributions(
 	contributions: ContributorContributions,
 	existingContributors: ExistingContributions,
 ): ContributorContributions {
-	const existingContributions = existingContributors[contributor];
+	const existingContributions = existingContributors[contributor.toLowerCase()];
 	if (!existingContributions) {
 		return contributions;
 	}
