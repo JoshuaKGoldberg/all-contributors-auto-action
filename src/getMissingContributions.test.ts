@@ -13,6 +13,16 @@ describe(getMissingContributions, () => {
 		expect(actual).toEqual(contributions);
 	});
 
+	it("returns only new contributions when the contributor's login is not lowercase", () => {
+		const contributions = { bug: [123], tool: [456] };
+
+		const actual = getMissingContributions("Abc123", contributions, {
+			[contributor]: new Set(["bug"]),
+		});
+
+		expect(actual).toEqual({ tool: [456] });
+	});
+
 	it("returns only new contributions in their original order when the contributor already exists", () => {
 		const contributions = { bug: [123], tool: [99, 100] };
 

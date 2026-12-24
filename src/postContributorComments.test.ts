@@ -42,7 +42,7 @@ describe(postContributorComments, () => {
 		await postContributorComments(
 			contributor,
 			{ bug: [1], fix: [99, 100] },
-			{ [contributor]: new Set(["bug"]) },
+			{ [contributor.toLowerCase()]: new Set(["bug"]) },
 		);
 
 		expect(mockPostContributionComment).toHaveBeenCalledExactlyOnceWith(

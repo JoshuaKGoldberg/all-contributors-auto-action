@@ -30861,7 +30861,7 @@ async function getExistingContributors(octokit, locator) {
 /* harmony export */   g: () => (/* binding */ getMissingContributions)
 /* harmony export */ });
 function getMissingContributions(contributor, contributions, existingContributors) {
-    const existingContributions = existingContributors[contributor];
+    const existingContributions = existingContributors[contributor.toLowerCase()];
     if (!existingContributions) {
         return contributions;
     }
