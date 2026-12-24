@@ -141,7 +141,7 @@ jobs:
 #### `label-*`
 
 Names of the labels used to detect contributions.
-The author of an issue or pull request is credited with a contribution type when it has both the `label-accepting-prs` label and that type's label.
+The author of an issue or pull request is credited with a contribution type when it has both a `label-accepting-prs` label and one of that type's labels.
 
 | Input                 | Contribution | Default                 |
 | --------------------- | ------------ | ----------------------- |
@@ -151,9 +151,10 @@ The author of an issue or pull request is credited with a contribution type when
 | `label-type-ideas`    | `ideas`      | `type: feature`         |
 | `label-type-tool`     | `tool`       | `area: tooling`         |
 
-Each input takes a single label name, which should match the label's name exactly, including casing.
+Each input takes one or more label names, one per line, which should match the labels' names exactly, including casing.
 Any input that isn't provided, or is blank, uses its default.
-Label names that contain `: ` need to be wrapped in quotes, such as `"type: bug"`.
+Label names that contain `: ` need to be wrapped in quotes when they're on the same line as the input, such as `label-type-bug: "type: bug"`.
+Don't wrap label names in quotes when they're on their own lines after a `|`.
 
 For example, to use some of GitHub's default labels:
 
@@ -166,6 +167,21 @@ For example, to use some of GitHub's default labels:
     label-type-bug: bug
     label-type-docs: documentation
     label-type-ideas: enhancement
+```
+
+To use multiple labels for an input, put each one on its own line:
+
+```yml
+- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.8.0
+  env:
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  with:
+    label-accepting-prs: |
+      good first issue
+      help wanted
+    label-type-bug: |
+      bug
+      regression
 ```
 
 #### `since`

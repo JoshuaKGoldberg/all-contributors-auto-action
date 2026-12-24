@@ -30894,19 +30894,24 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_con
 _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz("About to retrieve contributors...");
 const ignoredLoginsRaw = _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getMultilineInput */ .q3("ignored-logins");
 const ignoredLogins = ignoredLoginsRaw.map((rawInput) => new RegExp(rawInput, "i"));
-// Unset inputs are empty strings, which would override the package's defaults
-const getLabelInput = (name) => _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getInput */ .V4(name) || undefined;
+function getLabelsInput(name) {
+    // Lines with only whitespace become empty strings, which as the accepting PRs
+    // label would match every issue
+    const labels = _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getMultilineInput */ .q3(name).filter(Boolean);
+    // Empty arrays would override the package's defaults
+    return labels.length ? labels : undefined;
+}
 const since = await (0,_resolveSince_js__WEBPACK_IMPORTED_MODULE_2__/* .resolveSince */ .h)(_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getInput */ .V4("since"), _context_js__WEBPACK_IMPORTED_MODULE_3__/* .octokit */ .A8, _context_js__WEBPACK_IMPORTED_MODULE_3__/* .locator */ .fl, _actions_github__WEBPACK_IMPORTED_MODULE_1__/* .context */ ._.runId);
 _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`Looking for contributions since: ${since?.toISOString() ?? "(all history)"}`);
 const contributors = await (0,all_contributors_for_repository__WEBPACK_IMPORTED_MODULE_4__/* .getAllContributorsForRepository */ .X)({
     auth: _context_js__WEBPACK_IMPORTED_MODULE_3__/* .githubToken */ .bU,
     // Don't include at all, if no option was provided, so we fall back to defaults
     ...(ignoredLogins.length ? { ignoredLogins } : {}),
-    labelAcceptingPrs: getLabelInput("label-accepting-prs"),
-    labelTypeBug: getLabelInput("label-type-bug"),
-    labelTypeDocs: getLabelInput("label-type-docs"),
-    labelTypeIdeas: getLabelInput("label-type-ideas"),
-    labelTypeTool: getLabelInput("label-type-tool"),
+    labelAcceptingPrs: getLabelsInput("label-accepting-prs"),
+    labelTypeBug: getLabelsInput("label-type-bug"),
+    labelTypeDocs: getLabelsInput("label-type-docs"),
+    labelTypeIdeas: getLabelsInput("label-type-ideas"),
+    labelTypeTool: getLabelsInput("label-type-tool"),
     since,
     ..._context_js__WEBPACK_IMPORTED_MODULE_3__/* .locator */ .fl,
 });

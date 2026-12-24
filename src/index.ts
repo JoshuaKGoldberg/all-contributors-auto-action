@@ -14,8 +14,14 @@ const ignoredLogins = ignoredLoginsRaw.map(
 	(rawInput) => new RegExp(rawInput, "i"),
 );
 
-// Unset inputs are empty strings, which would override the package's defaults
-const getLabelInput = (name: string) => core.getInput(name) || undefined;
+function getLabelsInput(name: string) {
+	// Lines with only whitespace become empty strings, which as the accepting PRs
+	// label would match every issue
+	const labels = core.getMultilineInput(name).filter(Boolean);
+
+	// Empty arrays would override the package's defaults
+	return labels.length ? labels : undefined;
+}
 
 const since = await resolveSince(
 	core.getInput("since"),
@@ -32,11 +38,11 @@ const contributors = await getAllContributorsForRepository({
 	auth: githubToken,
 	// Don't include at all, if no option was provided, so we fall back to defaults
 	...(ignoredLogins.length ? { ignoredLogins } : {}),
-	labelAcceptingPrs: getLabelInput("label-accepting-prs"),
-	labelTypeBug: getLabelInput("label-type-bug"),
-	labelTypeDocs: getLabelInput("label-type-docs"),
-	labelTypeIdeas: getLabelInput("label-type-ideas"),
-	labelTypeTool: getLabelInput("label-type-tool"),
+	labelAcceptingPrs: getLabelsInput("label-accepting-prs"),
+	labelTypeBug: getLabelsInput("label-type-bug"),
+	labelTypeDocs: getLabelsInput("label-type-docs"),
+	labelTypeIdeas: getLabelsInput("label-type-ideas"),
+	labelTypeTool: getLabelsInput("label-type-tool"),
 	since,
 	...locator,
 });
