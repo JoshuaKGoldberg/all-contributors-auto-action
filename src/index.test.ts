@@ -74,6 +74,10 @@ vi.mock("@actions/github", () => ({
 	getOctokit: () => mockOctokit,
 }));
 
+function mockInputs(inputs: Record<string, string>) {
+	vi.mocked(getInput).mockImplementation((name) => inputs[name] ?? "");
+}
+
 describe("end-to-end", () => {
 	getAllContributorsForRepositorySpy.mockResolvedValue({
 		"Existing-Login": {
@@ -88,7 +92,7 @@ describe("end-to-end", () => {
 		vi.resetModules();
 		getAllContributorsForRepositorySpy.mockClear();
 		mockRequest.mockClear();
-		vi.mocked(getInput).mockReturnValue("all");
+		mockInputs({ since: "all" });
 		vi.mocked(getMultilineInput).mockReturnValue([]);
 	});
 
@@ -192,6 +196,49 @@ describe("end-to-end", () => {
 		);
 	});
 
+	it("should pass label options when label inputs are provided", async () => {
+		mockInputs({
+			"label-accepting-prs": "help wanted",
+			"label-type-bug": "bug",
+			"label-type-docs": "documentation",
+			"label-type-ideas": "enhancement",
+			"label-type-tool": "tooling",
+			since: "all",
+		});
+
+		process.env.GITHUB_TOKEN = "gh_abc123";
+		process.env.GITHUB_REPOSITORY = mockRepo;
+
+		await import("./index.ts");
+
+		expect(getAllContributorsForRepositorySpy).toHaveBeenCalledWith(
+			expect.objectContaining({
+				labelAcceptingPrs: "help wanted",
+				labelTypeBug: "bug",
+				labelTypeDocs: "documentation",
+				labelTypeIdeas: "enhancement",
+				labelTypeTool: "tooling",
+			}),
+		);
+	});
+
+	it("should leave label options undefined when label inputs are not provided", async () => {
+		process.env.GITHUB_TOKEN = "gh_abc123";
+		process.env.GITHUB_REPOSITORY = mockRepo;
+
+		await import("./index.ts");
+
+		expect(getAllContributorsForRepositorySpy).toHaveBeenCalledWith(
+			expect.objectContaining({
+				labelAcceptingPrs: undefined,
+				labelTypeBug: undefined,
+				labelTypeDocs: undefined,
+				labelTypeIdeas: undefined,
+				labelTypeTool: undefined,
+			}),
+		);
+	});
+
 	it("should not pass since when the since input is 'all'", async () => {
 		process.env.GITHUB_TOKEN = "gh_abc123";
 		process.env.GITHUB_REPOSITORY = mockRepo;
@@ -204,7 +251,7 @@ describe("end-to-end", () => {
 	});
 
 	it("should pass the previous run's time as since when the since input is 'auto'", async () => {
-		vi.mocked(getInput).mockReturnValue("auto");
+		mockInputs({ since: "auto" });
 
 		process.env.GITHUB_TOKEN = "gh_abc123";
 		process.env.GITHUB_REPOSITORY = mockRepo;

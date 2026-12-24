@@ -138,6 +138,36 @@ jobs:
             -it$
 ```
 
+#### `label-*`
+
+Names of the labels used to detect contributions.
+The author of an issue or pull request is credited with a contribution type when it has both the `label-accepting-prs` label and that type's label.
+
+| Input                 | Contribution | Default                 |
+| --------------------- | ------------ | ----------------------- |
+| `label-accepting-prs` | _(all)_      | `status: accepting prs` |
+| `label-type-bug`      | `bug`        | `type: bug`             |
+| `label-type-docs`     | `doc`        | `type: documentation`   |
+| `label-type-ideas`    | `ideas`      | `type: feature`         |
+| `label-type-tool`     | `tool`       | `area: tooling`         |
+
+Each input takes a single label name, which should match the label's name exactly, including casing.
+Any input that isn't provided, or is blank, uses its default.
+Label names that contain `: ` need to be wrapped in quotes, such as `"type: bug"`.
+
+For example, to use some of GitHub's default labels:
+
+```yml
+- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.7.0
+  env:
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  with:
+    label-accepting-prs: help wanted
+    label-type-bug: bug
+    label-type-docs: documentation
+    label-type-ideas: enhancement
+```
+
 #### `since`
 
 How far back to look for contributions.
