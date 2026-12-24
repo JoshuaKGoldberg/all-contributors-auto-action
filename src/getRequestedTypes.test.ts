@@ -27,6 +27,10 @@ describe(getRequestedTypes, () => {
 			"a request is for a contributor whose login starts the same",
 			[`${commentPrefix} ${contributor}-2 for bug.`],
 		],
+		[
+			"a request doesn't name any types",
+			[`${commentPrefix} ${contributor} for 🎉`],
+		],
 	])("returns no types when %s", async (_, bodies) => {
 		mockPaginate.mockResolvedValue(bodies.map((body) => ({ body })));
 
