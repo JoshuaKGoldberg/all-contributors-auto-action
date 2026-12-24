@@ -48,7 +48,7 @@ jobs:
   contributors:
     runs-on: ubuntu-latest
     steps:
-      - uses: JoshuaKGoldberg/all-contributors-auto-action@v0.8.0
+      - uses: JoshuaKGoldberg/all-contributors-auto-action@v0.9.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -97,7 +97,7 @@ A classic personal access token needs the `public_repo` scope for public reposit
 Then pass it to the action instead of `secrets.GITHUB_TOKEN`:
 
 ```yml
-- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.8.0
+- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.9.0
   env:
     GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
 ```
@@ -129,7 +129,7 @@ jobs:
   contributors:
     runs-on: ubuntu-latest
     steps:
-      - uses: JoshuaKGoldberg/all-contributors-auto-action@v0.8.0
+      - uses: JoshuaKGoldberg/all-contributors-auto-action@v0.9.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -159,7 +159,7 @@ Don't wrap label names in quotes when they're on their own lines after a `|`.
 For example, to use some of GitHub's default labels:
 
 ```yml
-- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.8.0
+- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.9.0
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   with:
@@ -172,7 +172,7 @@ For example, to use some of GitHub's default labels:
 To use multiple labels for an input, put each one on its own line:
 
 ```yml
-- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.8.0
+- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.9.0
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   with:
@@ -222,7 +222,7 @@ jobs:
   contributors:
     runs-on: ubuntu-latest
     steps:
-      - uses: JoshuaKGoldberg/all-contributors-auto-action@v0.8.0
+      - uses: JoshuaKGoldberg/all-contributors-auto-action@v0.9.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
