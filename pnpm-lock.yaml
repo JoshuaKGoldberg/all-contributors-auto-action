@@ -195,8 +195,8 @@ importers:
         specifier: ^26.0.0
         version: 26.6.6
       all-contributors-for-repository:
-        specifier: ^1.0.0
-        version: 1.0.0
+        specifier: ^1.1.1
+        version: 1.1.1
       get-github-auth-token:
         specifier: ^0.2.0
         version: 0.2.0
@@ -1527,9 +1527,9 @@ packages:
   ajv@6.15.0:
     resolution: {integrity: sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw==}
 
-  all-contributors-for-repository@1.0.0:
-    resolution: {integrity: sha512-eki4YJ1Ih9KSUeGRRJghYHera02ZlbSjnVul0bAefMyNNuyxFFH5MR3m/D5X0WPfgMnQa8eY26GvmVCZPWtaUg==}
-    engines: {node: '>=18'}
+  all-contributors-for-repository@1.1.1:
+    resolution: {integrity: sha512-+wkQdUrVQkaWckl6YFO+fp8x2exbonMTYoojQByGM+pigVxOAiNOwcRAJw1nOQ8yzmLP0IJufazr9FHdvQQ/xQ==}
+    engines: {node: '>=22.0.0'}
 
   all-contributors-types@0.1.0:
     resolution: {integrity: sha512-kYf1J31EEI44F0YQbbmBBvQ1m/UQXIfjZTr5ewBXXSJ9uXGFO5Kx4eAErM+FTJGchXn6miZ33kWHYIDqh6fEwg==}
@@ -4744,7 +4744,7 @@ snapshots:
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
 
-  all-contributors-for-repository@1.0.0:
+  all-contributors-for-repository@1.1.1:
     dependencies:
       co-author-to-username: 0.1.3
       conventional-commits-parser: 7.1.4

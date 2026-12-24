@@ -30877,7 +30877,7 @@ function getMissingContributions(contributor, contributions, existingContributor
 __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(8830);
 /* harmony import */ var _actions_github__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(5560);
-/* harmony import */ var all_contributors_for_repository__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(6189);
+/* harmony import */ var all_contributors_for_repository__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(1532);
 /* harmony import */ var _context_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(3933);
 /* harmony import */ var _getExistingContributors_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(9480);
 /* harmony import */ var _postContributorComments_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(5359);
@@ -39353,7 +39353,7 @@ var request = dist_bundle_withDefaults(endpoint, defaults_default);
 
 /***/ }),
 
-/***/ 6189:
+/***/ 1532:
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -39390,19 +39390,19 @@ function descriptionToCoAuthors(description) {
 }
 
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/adding/addAcceptedIssues.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/adding/addAcceptedIssues.js
 
-//#region src/collect/adding/addAcceptedIssues.ts
+// src/collect/adding/addAcceptedIssues.ts
 function addAcceptedIssues(acceptedIssues, contributors, options) {
 	for (const acceptedIssue of acceptedIssues) {
 		const labels = acceptedIssue.labels.map((label) => typeof label === "string" ? label : label.name);
-		for (const [labelType, contribution] of [
+		for (const [labelTypes, contribution] of [
 			[options.labelTypeBug, "bug"],
-			[options.labelTypeDocs, "docs"],
+			[options.labelTypeDocs, "doc"],
 			[options.labelTypeIdeas, "ideas"],
 			[options.labelTypeTool, "tool"]
 		]) {
-			if (!labels.some((label) => label === labelType)) continue;
+			if (!labelTypes.some((labelType) => labels.includes(labelType))) continue;
 			const logins = [];
 			if (acceptedIssue.user) logins.push(acceptedIssue.user.login);
 			if (acceptedIssue.body) for (const coAuthor of descriptionToCoAuthors(acceptedIssue.body)) logins.push(coAuthor.username);
@@ -39410,13 +39410,11 @@ function addAcceptedIssues(acceptedIssues, contributors, options) {
 		}
 	}
 }
-//#endregion
 
 
-//# sourceMappingURL=addAcceptedIssues.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/parsing/parseMergedPullAuthors.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/parsing/parseMergedPullAuthors.js
 
-//#region src/collect/parsing/parseMergedPullAuthors.ts
+// src/collect/parsing/parseMergedPullAuthors.ts
 async function parseMergedPullAuthors(mergedPull, cachingCoAuthorToUsername) {
 	const authors = [];
 	authors.push(mergedPull.user?.login);
@@ -39426,10 +39424,8 @@ async function parseMergedPullAuthors(mergedPull, cachingCoAuthorToUsername) {
 	}
 	return Array.from(new Set(authors.filter((author) => !!author)));
 }
-//#endregion
 
 
-//# sourceMappingURL=parseMergedPullAuthors.js.map
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/conventional-commits-parser@7.1.4/node_modules/conventional-commits-parser/dist/regex.js
 const nomatchRegex = /(?!.*)/;
 function regex_escape(string) {
@@ -39980,9 +39976,9 @@ function parseCommitsStream(options = {}) {
 
 
 //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiaW5kZXguanMiLCJzb3VyY2VSb290IjoiIiwic291cmNlcyI6WyIuLi9zcmMvaW5kZXgudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQ0EsY0FBYyxtQkFBbUIsQ0FBQTtBQUNqQyxjQUFjLGFBQWEsQ0FBQSJ9
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/parsing/parseMergedPullType.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/parsing/parseMergedPullType.js
 
-//#region src/collect/parsing/parseMergedPullType.ts
+// src/collect/parsing/parseMergedPullType.ts
 const allContributorsTypes = /* @__PURE__ */ new Map([
 	["build", "infra"],
 	["ci", "infra"],
@@ -39994,10 +39990,8 @@ function parseMergedPullType(title) {
 	const { type } = parser.parse(title);
 	return (type && allContributorsTypes.get(type)) ?? "code";
 }
-//#endregion
 
 
-//# sourceMappingURL=parseMergedPullType.js.map
 ;// CONCATENATED MODULE: ./node_modules/.pnpm/cached-factory@0.1.0/node_modules/cached-factory/lib/index.js
 class CachedFactory {
   #cache = /* @__PURE__ */ new Map();
@@ -45512,11 +45506,11 @@ function createCachingCoAuthorToUsername({
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/adding/addMergedPulls.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/adding/addMergedPulls.js
 
 
 
-//#region src/collect/adding/addMergedPulls.ts
+// src/collect/adding/addMergedPulls.ts
 async function addMergedPulls(mergedPulls, contributors, octokit) {
 	const cachingCoAuthorToUsername = createCachingCoAuthorToUsername({ fetcher: octokit });
 	for (const mergedPull of mergedPulls) {
@@ -45525,10 +45519,8 @@ async function addMergedPulls(mergedPulls, contributors, octokit) {
 		for (const author of authors) contributors.add(author, mergedPull.number, type);
 	}
 }
-//#endregion
 
 
-//# sourceMappingURL=addMergedPulls.js.map
 // EXTERNAL MODULE: external "node:child_process"
 var external_node_child_process_ = __nccwpck_require__(1421);
 // EXTERNAL MODULE: external "node:util"
@@ -45616,11 +45608,10 @@ async function retrieveAuthSafe(provided) {
 
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/api.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/api.js
 
-//#region src/collect/api.ts
+// src/collect/api.ts
 const maxPages = 10;
-const perPage = 100;
 async function createOctokit(auth) {
 	return await octokitFromAuthSafe({
 		auth,
@@ -45641,29 +45632,25 @@ async function api_paginate(pages, { since, timestampOf } = {}) {
 function isBefore(timestamp, since) {
 	return !!timestamp && new Date(timestamp) < since;
 }
-//#endregion
 
 
-//# sourceMappingURL=api.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/collecting/collectAcceptedIssues.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectAcceptedIssues.js
 
-//#region src/collect/collecting/collectAcceptedIssues.ts
-async function collectAcceptedIssues(defaults, octokit, labelAcceptingPrs, since) {
-	return await api_paginate(octokit.paginate.iterator("GET /repos/{owner}/{repo}/issues", {
+// src/collect/collecting/collectAcceptedIssues.ts
+async function collectAcceptedIssues(defaults, octokit, labelsAcceptingPrs, since) {
+	return (await Promise.all(labelsAcceptingPrs.map(async (label) => await api_paginate(octokit.paginate.iterator("GET /repos/{owner}/{repo}/issues", {
 		...defaults,
-		labels: labelAcceptingPrs,
+		labels: label,
 		per_page: 100,
 		...since && { since: since.toISOString() },
 		state: "all"
-	}));
+	}))))).flat();
 }
-//#endregion
 
 
-//# sourceMappingURL=collectAcceptedIssues.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/collecting/collectIssueEvents.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectIssueEvents.js
 
-//#region src/collect/collecting/collectIssueEvents.ts
+// src/collect/collecting/collectIssueEvents.ts
 const relevantIssueEvents = /* @__PURE__ */ new Set([
 	"assigned",
 	"locked",
@@ -45680,13 +45667,11 @@ async function collectIssueEvents(defaults, octokit, since) {
 		timestampOf: (issueEvent) => issueEvent.created_at
 	})).filter((issueEvent) => relevantIssueEvents.has(issueEvent.event));
 }
-//#endregion
 
 
-//# sourceMappingURL=collectIssueEvents.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/collecting/collectMergedPulls.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectMergedPulls.js
 
-//#region src/collect/collecting/collectMergedPulls.ts
+// src/collect/collecting/collectMergedPulls.ts
 async function collectMergedPulls(defaults, octokit, since) {
 	const qualifiers = [
 		`repo:${defaults.owner}/${defaults.repo}`,
@@ -45699,13 +45684,11 @@ async function collectMergedPulls(defaults, octokit, since) {
 		q: qualifiers.join("+")
 	}));
 }
-//#endregion
 
 
-//# sourceMappingURL=collectMergedPulls.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/collecting/collectRepoEvents.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectRepoEvents.js
 
-//#region src/collect/collecting/collectRepoEvents.ts
+// src/collect/collecting/collectRepoEvents.ts
 async function collectRepoEvents(defaults, octokit, since) {
 	return await api_paginate(octokit.paginate.iterator("GET /repos/{owner}/{repo}/events", {
 		...defaults,
@@ -45715,58 +45698,57 @@ async function collectRepoEvents(defaults, octokit, since) {
 		timestampOf: (repoEvent) => repoEvent.created_at
 	});
 }
-//#endregion
 
 
-//# sourceMappingURL=collectRepoEvents.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/Contributor.js
-//#region src/Contributor.ts
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/Contributor.js
+// src/Contributor.ts
 var Contributor = class {
 	contributions = {};
 	add(number, type) {
 		(this.contributions[type] ??= /* @__PURE__ */ new Set()).add(number);
 	}
 };
-//#endregion
 
 
-//# sourceMappingURL=Contributor.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/ContributorsCollection.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/ContributorsCollection.js
 
-//#region src/ContributorsCollection.ts
+// src/ContributorsCollection.ts
 var ContributorsCollection = class {
 	#contributors = {};
 	#ignoredLogins;
+	#loginCasings = /* @__PURE__ */ new Map();
 	constructor(ignoredLogins) {
 		this.#ignoredLogins = ignoredLogins ?? [];
 	}
 	add(login, number, type) {
 		if (!login) return;
-		const loginNormalized = login.toLowerCase();
 		if (this.#ignoredLogins.some((pattern) => pattern.test(login))) return;
-		(this.#contributors[loginNormalized] ??= new Contributor()).add(number, type);
+		this.recordLogin(login);
+		(this.#contributors[login.toLowerCase()] ??= new Contributor()).add(number, type);
 	}
 	collect() {
-		return Object.fromEntries(Object.entries(this.#contributors).map(([login, contributor]) => [login, Object.fromEntries(Object.entries(contributor.contributions).map(([type, numbers]) => [type, Array.from(numbers).sort((a, b) => a - b)]))]).sort(([a], [b]) => a.localeCompare(b)));
+		return Object.fromEntries(Object.entries(this.#contributors).map(([login, contributor]) => [this.#loginCasings.get(login) ?? login, Object.fromEntries(Object.entries(contributor.contributions).map(([type, numbers]) => [type, Array.from(numbers).sort((a, b) => a - b)]))]).sort(([a], [b]) => a.localeCompare(b)));
+	}
+	/**
+	* Sets the casing to collect a login's contributions under, if it doesn't have one yet.
+	*/
+	recordLogin(login) {
+		if (login && !this.#loginCasings.has(login.toLowerCase())) this.#loginCasings.set(login.toLowerCase(), login);
 	}
 };
-//#endregion
 
 
-//# sourceMappingURL=ContributorsCollection.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/processing/repoEventIsPullRequestReviewEvent.js
-//#region src/collect/processing/repoEventIsPullRequestReviewEvent.ts
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/processing/repoEventIsPullRequestReviewEvent.js
+// src/collect/processing/repoEventIsPullRequestReviewEvent.ts
 function repoEventIsPullRequestReviewEvent(repoEvent) {
 	return repoEvent.type === "PullRequestReviewEvent" && !!repoEvent.issue?.number;
 }
-//#endregion
 
 
-//# sourceMappingURL=repoEventIsPullRequestReviewEvent.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/processing/processContributors.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/processing/processContributors.js
 
 
-//#region src/collect/processing/processContributors.ts
+// src/collect/processing/processContributors.ts
 function processContributors(issueEvents, repoEvents, options) {
 	const contributors = new ContributorsCollection(options.ignoredLogins);
 	const maintainers = /* @__PURE__ */ new Set();
@@ -45783,11 +45765,9 @@ function processContributors(issueEvents, repoEvents, options) {
 function getMaintainerLogin(issueEvent) {
 	return issueEvent.event === "assigned" ? issueEvent.assigner?.login : issueEvent.actor?.login;
 }
-//#endregion
 
 
-//# sourceMappingURL=processContributors.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/collect/index.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/index.js
 
 
 
@@ -45796,7 +45776,7 @@ function getMaintainerLogin(issueEvent) {
 
 
 
-//#region src/collect/index.ts
+// src/collect/index.ts
 async function collect(options) {
 	const defaults = {
 		owner: options.owner,
@@ -45810,16 +45790,19 @@ async function collect(options) {
 		collectRepoEvents(defaults, octokit, options.since)
 	]);
 	const contributors = processContributors(issueEvents, repoEvents, options);
+	for (const user of [
+		...repoEvents.map((repoEvent) => repoEvent.actor),
+		...acceptedIssues.map((acceptedIssue) => acceptedIssue.user),
+		...mergedPulls.map((mergedPull) => mergedPull.user)
+	]) contributors.recordLogin(user?.login);
 	addAcceptedIssues(Object.values(acceptedIssues), contributors, options);
 	await addMergedPulls(mergedPulls, contributors, octokit);
 	return contributors.collect();
 }
-//#endregion
 
 
-//# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/options.js
-//#region src/options.ts
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/options.js
+// src/options.ts
 const options_defaultOptions = {
 	ignoredLogins: [
 		/\[bot\]$/i,
@@ -45839,32 +45822,31 @@ function fillInOptions(rawOptions) {
 	return {
 		auth: rawOptions.auth,
 		ignoredLogins: rawOptions.ignoredLogins ?? options_defaultOptions.ignoredLogins,
-		labelAcceptingPrs: rawOptions.labelAcceptingPrs ?? options_defaultOptions.labelAcceptingPrs,
-		labelTypeBug: rawOptions.labelTypeBug ?? options_defaultOptions.labelTypeBug,
-		labelTypeDocs: rawOptions.labelTypeDocs ?? options_defaultOptions.labelTypeDocs,
-		labelTypeIdeas: rawOptions.labelTypeIdeas ?? options_defaultOptions.labelTypeIdeas,
-		labelTypeTool: rawOptions.labelTypeTool ?? options_defaultOptions.labelTypeTool,
+		labelAcceptingPrs: toArray(rawOptions.labelAcceptingPrs ?? options_defaultOptions.labelAcceptingPrs),
+		labelTypeBug: toArray(rawOptions.labelTypeBug ?? options_defaultOptions.labelTypeBug),
+		labelTypeDocs: toArray(rawOptions.labelTypeDocs ?? options_defaultOptions.labelTypeDocs),
+		labelTypeIdeas: toArray(rawOptions.labelTypeIdeas ?? options_defaultOptions.labelTypeIdeas),
+		labelTypeTool: toArray(rawOptions.labelTypeTool ?? options_defaultOptions.labelTypeTool),
 		owner: rawOptions.owner,
 		repo: rawOptions.repo,
 		since: rawOptions.since
 	};
 }
-//#endregion
+function toArray(value) {
+	return typeof value === "string" ? [value] : value;
+}
 
 
-//# sourceMappingURL=options.js.map
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.0.0/node_modules/all-contributors-for-repository/lib/getAllContributorsForRepository.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/getAllContributorsForRepository.js
 
 
-//#region src/getAllContributorsForRepository.ts
+// src/getAllContributorsForRepository.ts
 async function getAllContributorsForRepository(rawOptions) {
 	const options = fillInOptions(rawOptions);
 	return await collect(options);
 }
-//#endregion
 
 
-//# sourceMappingURL=getAllContributorsForRepository.js.map
 
 /***/ }),
 
