@@ -13,8 +13,8 @@ export function getMissingContributions(
 	}
 
 	return Object.fromEntries(
-		Object.entries(contributions)
-			.filter(([type]) => !existingContributions.has(type))
-			.map(([type, ids]) => [type, Array.from(ids).sort()]),
+		Object.entries(contributions).filter(
+			([type]) => !existingContributions.has(type),
+		),
 	);
 }
