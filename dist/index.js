@@ -30784,29 +30784,6 @@ __webpack_async_result__();
 
 /***/ }),
 
-/***/ 7561:
-/***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
-
-/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
-/* harmony export */   u: () => (/* binding */ doesPullAlreadyHaveComment)
-/* harmony export */ });
-/* harmony import */ var _comments_js__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(8206);
-
-async function doesPullAlreadyHaveComment(octokit, locator, id) {
-    const existingComments = await octokit.paginate(octokit.rest.issues.listComments, {
-        ...locator,
-        headers: {
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-        issue_number: id,
-        per_page: 100,
-    });
-    return existingComments.find(({ body }) => body?.includes(_comments_js__WEBPACK_IMPORTED_MODULE_0__/* .commentPrefix */ .y));
-}
-
-
-/***/ }),
-
 /***/ 9480:
 /***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
 
@@ -30866,6 +30843,37 @@ function getMissingContributions(contributor, contributions, existingContributor
         return contributions;
     }
     return Object.fromEntries(Object.entries(contributions).filter(([type]) => !existingContributions.has(type)));
+}
+
+
+/***/ }),
+
+/***/ 6623:
+/***/ ((__unused_webpack_module, __webpack_exports__, __nccwpck_require__) => {
+
+/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
+/* harmony export */   Y: () => (/* binding */ getRequestedTypes)
+/* harmony export */ });
+/* harmony import */ var _comments_js__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(8206);
+
+const requestMatcher = new RegExp(`${_comments_js__WEBPACK_IMPORTED_MODULE_0__/* .commentPrefix */ .y} @?(\\S+) for ([^\\r\\n]+)`, "gi");
+/**
+ * Finds which contribution types comments on an issue or PR already request for a contributor.
+ * @returns Those types, in lowercase.
+ */
+async function getRequestedTypes(octokit, locator, contributor, id) {
+    const comments = await octokit.paginate(octokit.rest.issues.listComments, {
+        ...locator,
+        headers: {
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+        issue_number: id,
+        per_page: 100,
+    });
+    return comments
+        .flatMap(({ body }) => Array.from(body?.matchAll(requestMatcher) ?? []))
+        .filter(([, login]) => login.toLowerCase() === contributor.toLowerCase())
+        .flatMap(([, , types]) => types.toLowerCase().match(/[a-z]+/g) ?? []);
 }
 
 
@@ -30934,30 +30942,21 @@ __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 /* harmony export */   A: () => (/* binding */ postContributionComment)
 /* harmony export */ });
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(8830);
-/* harmony import */ var _comments_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(8206);
-/* harmony import */ var _context_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(3933);
-/* harmony import */ var _doesPullAlreadyHaveComment_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(7561);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_context_js__WEBPACK_IMPORTED_MODULE_2__]);
-_context_js__WEBPACK_IMPORTED_MODULE_2__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
-
+/* harmony import */ var _comments_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(8206);
+/* harmony import */ var _context_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(3933);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_context_js__WEBPACK_IMPORTED_MODULE_1__]);
+_context_js__WEBPACK_IMPORTED_MODULE_1__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
 
 
 
 async function postContributionComment(contributor, latestId, types) {
-    _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`Checking for existing ${contributor} comment: ${latestId}`);
-    const existingComment = await (0,_doesPullAlreadyHaveComment_js__WEBPACK_IMPORTED_MODULE_1__/* .doesPullAlreadyHaveComment */ .u)(_context_js__WEBPACK_IMPORTED_MODULE_2__/* .octokit */ .A8, _context_js__WEBPACK_IMPORTED_MODULE_2__/* .locator */ .fl, latestId);
-    if (existingComment) {
-        _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`${latestId} already has a comment: ${existingComment.id}`);
-        return;
-    }
-    _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`${latestId} doesn't already have a comment; posting a new one.`);
     const commentRequestArgs = [
         "POST /repos/{owner}/{repo}/issues/{issue_number}/comments",
         {
-            ..._context_js__WEBPACK_IMPORTED_MODULE_2__/* .locator */ .fl,
+            ..._context_js__WEBPACK_IMPORTED_MODULE_1__/* .locator */ .fl,
             body: [
-                `${_comments_js__WEBPACK_IMPORTED_MODULE_3__/* .commentPrefix */ .y} ${contributor} for ${types.join(", ")}.`,
-                _comments_js__WEBPACK_IMPORTED_MODULE_3__/* .commentDisclaimer */ .P,
+                `${_comments_js__WEBPACK_IMPORTED_MODULE_2__/* .commentPrefix */ .y} ${contributor} for ${types.join(", ")}.`,
+                _comments_js__WEBPACK_IMPORTED_MODULE_2__/* .commentDisclaimer */ .P,
             ].join("\n\n"),
             headers: {
                 "X-GitHub-Api-Version": "2022-11-28",
@@ -30969,7 +30968,7 @@ async function postContributionComment(contributor, latestId, types) {
         _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`LOCAL_TESTING: ${JSON.stringify(commentRequestArgs)}`);
     }
     else {
-        const newComment = await _context_js__WEBPACK_IMPORTED_MODULE_2__/* .octokit */ .A8.request(...commentRequestArgs);
+        const newComment = await _context_js__WEBPACK_IMPORTED_MODULE_1__/* .octokit */ .A8.request(...commentRequestArgs);
         _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`Posted comment ${newComment.data.id} for ${latestId}.`);
     }
 }
@@ -30987,10 +30986,14 @@ __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __we
 /* harmony export */   G: () => (/* binding */ postContributorComments)
 /* harmony export */ });
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(8830);
+/* harmony import */ var _context_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(3933);
 /* harmony import */ var _getMissingContributions_js__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(725);
-/* harmony import */ var _postContributionComment_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(5503);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_postContributionComment_js__WEBPACK_IMPORTED_MODULE_2__]);
-_postContributionComment_js__WEBPACK_IMPORTED_MODULE_2__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__)[0];
+/* harmony import */ var _getRequestedTypes_js__WEBPACK_IMPORTED_MODULE_2__ = __nccwpck_require__(6623);
+/* harmony import */ var _postContributionComment_js__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(5503);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_context_js__WEBPACK_IMPORTED_MODULE_3__, _postContributionComment_js__WEBPACK_IMPORTED_MODULE_4__]);
+([_context_js__WEBPACK_IMPORTED_MODULE_3__, _postContributionComment_js__WEBPACK_IMPORTED_MODULE_4__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
+
 
 
 
@@ -31002,20 +31005,16 @@ async function postContributorComments(contributor, contributions, existingContr
         return;
     }
     _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`${contributor} is missing: ${JSON.stringify(missingContributions)}`);
-    const typesByLatestId = new Map();
-    for (const [type, ids] of Object.entries(missingContributions)) {
-        const latestId = ids[ids.length - 1];
-        const types = typesByLatestId.get(latestId);
-        if (types) {
-            types.push(type);
-        }
-        else {
-            typesByLatestId.set(latestId, [type]);
-        }
+    const latestIds = Object.entries(missingContributions).map(([type, ids]) => [type, ids[ids.length - 1]]);
+    const requestedTypes = new Set((await Promise.all(Array.from(new Set(latestIds.map(([, id]) => id)), (id) => (0,_getRequestedTypes_js__WEBPACK_IMPORTED_MODULE_2__/* .getRequestedTypes */ .Y)(_context_js__WEBPACK_IMPORTED_MODULE_3__/* .octokit */ .A8, _context_js__WEBPACK_IMPORTED_MODULE_3__/* .locator */ .fl, contributor, id)))).flat());
+    const remaining = latestIds.filter(([type]) => !requestedTypes.has(type.toLowerCase()));
+    if (!remaining.length) {
+        _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`${contributor} already has requests for those contributions.`);
+        return;
     }
-    for (const [latestId, types] of typesByLatestId) {
-        await (0,_postContributionComment_js__WEBPACK_IMPORTED_MODULE_2__/* .postContributionComment */ .A)(contributor, latestId, types);
-    }
+    // The all-contributors bot can fail if it receives multiple requests for the
+    // same contributor at once, so all their types go in a single comment.
+    await (0,_postContributionComment_js__WEBPACK_IMPORTED_MODULE_4__/* .postContributionComment */ .A)(contributor, Math.max(...remaining.map(([, id]) => id)), remaining.map(([type]) => type));
 }
 
 __webpack_async_result__();

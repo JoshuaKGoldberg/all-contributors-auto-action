@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { postContributorComments } from "./postContributorComments.ts";
 
@@ -12,9 +12,31 @@ vi.mock("./postContributionComment.ts", () => ({
 	},
 }));
 
+const mockGetRequestedTypes = vi.fn();
+
+vi.mock("./getRequestedTypes.ts", () => ({
+	get getRequestedTypes() {
+		return mockGetRequestedTypes;
+	},
+}));
+
+vi.mock("./context.ts", () => ({ locator: {}, octokit: {} }));
+
+/** Sets which types are already requested on each issue or PR. */
+function mockRequested(requested: Record<number, string[]>) {
+	mockGetRequestedTypes.mockImplementation(
+		(_octokit, _locator, _contributor, id: number) =>
+			Promise.resolve(requested[id] ?? []),
+	);
+}
+
 const contributor = "Test-Contributor";
 
 describe(postContributorComments, () => {
+	beforeEach(() => {
+		mockRequested({});
+	});
+
 	it("doesn't post comments when the contributor is not missing any contributions", async () => {
 		await postContributorComments(contributor, {}, {});
 
@@ -69,22 +91,49 @@ describe(postContributorComments, () => {
 		);
 	});
 
-	it("posts separate comments for missing contribution types with different latest ids", async () => {
+	it("posts a single comment on the latest id for missing contribution types with different latest ids", async () => {
 		await postContributorComments(
 			contributor,
 			{
 				bug: [111],
 				maintenance: [222, 333],
+				tool: [99],
 			},
 			{},
 		);
 
-		expect(mockPostContributionComment).toHaveBeenCalledTimes(2);
-		expect(mockPostContributionComment).toHaveBeenCalledWith(contributor, 111, [
-			"bug",
-		]);
-		expect(mockPostContributionComment).toHaveBeenCalledWith(contributor, 333, [
-			"maintenance",
-		]);
+		expect(mockPostContributionComment).toHaveBeenCalledExactlyOnceWith(
+			contributor,
+			333,
+			["bug", "maintenance", "tool"],
+		);
+	});
+
+	it("only requests types that aren't already requested on any of the ids", async () => {
+		mockRequested({ 333: ["bug", "projectManagement".toLowerCase()] });
+
+		await postContributorComments(
+			contributor,
+			{
+				bug: [111],
+				code: [222],
+				projectManagement: [333],
+			},
+			{},
+		);
+
+		expect(mockPostContributionComment).toHaveBeenCalledExactlyOnceWith(
+			contributor,
+			222,
+			["code"],
+		);
+	});
+
+	it("doesn't post a comment when all types are already requested", async () => {
+		mockRequested({ 222: ["bug", "code"] });
+
+		await postContributorComments(contributor, { bug: [111], code: [222] }, {});
+
+		expect(mockPostContributionComment).not.toHaveBeenCalled();
 	});
 });

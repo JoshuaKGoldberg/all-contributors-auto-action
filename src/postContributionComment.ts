@@ -2,27 +2,12 @@ import * as core from "@actions/core";
 
 import { commentDisclaimer, commentPrefix } from "./comments.ts";
 import { locator, octokit } from "./context.ts";
-import { doesPullAlreadyHaveComment } from "./doesPullAlreadyHaveComment.ts";
 
 export async function postContributionComment(
 	contributor: string,
 	latestId: number,
 	types: string[],
 ) {
-	core.debug(`Checking for existing ${contributor} comment: ${latestId}`);
-
-	const existingComment = await doesPullAlreadyHaveComment(
-		octokit,
-		locator,
-		latestId,
-	);
-	if (existingComment) {
-		core.debug(`${latestId} already has a comment: ${existingComment.id}`);
-		return;
-	}
-
-	core.debug(`${latestId} doesn't already have a comment; posting a new one.`);
-
 	const commentRequestArgs = [
 		"POST /repos/{owner}/{repo}/issues/{issue_number}/comments",
 		{
