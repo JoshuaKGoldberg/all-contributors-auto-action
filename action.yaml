@@ -12,6 +12,36 @@ inputs:
       Powered by `all-contributors-for-repository`, which comes with its own
       set of reasonable defaults (e.g. `\[bot\]$`).
     required: false
+  label-accepting-prs:
+    default: ~
+    description: >
+      Label to indicate an issue is accepting pull requests.
+      Defaults to `status: accepting prs`.
+    required: false
+  label-type-bug:
+    default: ~
+    description: >
+      Label to indicate an issue is for a bug.
+      Defaults to `type: bug`.
+    required: false
+  label-type-docs:
+    default: ~
+    description: >
+      Label to indicate an issue is for documentation.
+      Defaults to `type: documentation`.
+    required: false
+  label-type-ideas:
+    default: ~
+    description: >
+      Label to indicate an issue is for a feature.
+      Defaults to `type: feature`.
+    required: false
+  label-type-tool:
+    default: ~
+    description: >
+      Label to indicate an issue is for tooling.
+      Defaults to `area: tooling`.
+    required: false
   since:
     default: auto
     description: >
