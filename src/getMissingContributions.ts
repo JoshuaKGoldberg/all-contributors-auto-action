@@ -1,20 +1,20 @@
 import type { ContributorContributions } from "all-contributors-for-repository";
 
-import type { ExistingContributions } from "./getExistingContributors.ts";
+import type { ExistingContributors } from "./getExistingContributors.ts";
 
 export function getMissingContributions(
 	contributor: string,
 	contributions: ContributorContributions,
-	existingContributors: ExistingContributions,
+	existingContributors: ExistingContributors,
 ): ContributorContributions {
-	const existingContributions = existingContributors[contributor.toLowerCase()];
-	if (!existingContributions) {
+	const existing = existingContributors[contributor.toLowerCase()];
+	if (!existing) {
 		return contributions;
 	}
 
 	return Object.fromEntries(
 		Object.entries(contributions).filter(
-			([type]) => !existingContributions.has(type),
+			([type]) => !existing.contributions.has(type),
 		),
 	);
 }

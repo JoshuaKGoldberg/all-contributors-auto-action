@@ -44,7 +44,7 @@ describe(getExistingContributors, () => {
 			data: {
 				content: JSON.stringify({
 					contributors: [
-						{ contributions: ["docs", "ideas"], login: "test-user" },
+						{ contributions: ["docs", "ideas"], login: "Test-User" },
 					],
 				}),
 				type: "file",
@@ -54,7 +54,10 @@ describe(getExistingContributors, () => {
 		const actual = await getExistingContributors(mockOctokit, locator);
 
 		expect(actual).toEqual({
-			"test-user": new Set(["docs", "ideas"]),
+			"test-user": {
+				contributions: new Set(["docs", "ideas"]),
+				login: "Test-User",
+			},
 		});
 	});
 });

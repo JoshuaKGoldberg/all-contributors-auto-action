@@ -3,14 +3,25 @@ import * as core from "@actions/core";
 import { dataIsRepoFile } from "./dataIsRepoFile.ts";
 import { AllContributorsConfig, Locator, Octokit } from "./types.ts";
 
-export type ExistingContributions = Record<string, Set<string> | undefined>;
+export interface ExistingContributor {
+	contributions: Set<string>;
+
+	/** Login with the casing used in the config file. */
+	login: string;
+}
+
+/** Existing contributors, keyed by lowercase login. */
+export type ExistingContributors = Record<
+	string,
+	ExistingContributor | undefined
+>;
 
 const contributorsConfigFile = ".all-contributorsrc";
 
 export async function getExistingContributors(
 	octokit: Octokit,
 	locator: Locator,
-): Promise<ExistingContributions> {
+): Promise<ExistingContributors> {
 	const { data } = await octokit.request(
 		"GET /repos/{owner}/{repo}/contents/{path}",
 		{
@@ -42,7 +53,10 @@ export async function getExistingContributors(
 			(contributor) =>
 				[
 					contributor.login.toLowerCase(),
-					new Set(contributor.contributions),
+					{
+						contributions: new Set(contributor.contributions),
+						login: contributor.login,
+					},
 				] as const,
 		) ?? [],
 	);
