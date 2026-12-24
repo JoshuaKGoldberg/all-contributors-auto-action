@@ -1,8 +1,10 @@
 import * as core from "@actions/core";
 import { ContributorContributions } from "all-contributors-for-repository";
 
+import { locator, octokit } from "./context.ts";
 import { ExistingContributions } from "./getExistingContributors.ts";
 import { getMissingContributions } from "./getMissingContributions.ts";
+import { getRequestedTypes } from "./getRequestedTypes.ts";
 import { postContributionComment } from "./postContributionComment.ts";
 
 export async function postContributorComments(
@@ -28,20 +30,33 @@ export async function postContributorComments(
 		`${contributor} is missing: ${JSON.stringify(missingContributions)}`,
 	);
 
-	const typesByLatestId = new Map<number, string[]>();
+	const latestIds = Object.entries(missingContributions).map(
+		([type, ids]) => [type, ids[ids.length - 1]] as const,
+	);
 
-	for (const [type, ids] of Object.entries(missingContributions)) {
-		const latestId = ids[ids.length - 1];
-		const types = typesByLatestId.get(latestId);
+	const requestedTypes = new Set(
+		(
+			await Promise.all(
+				Array.from(new Set(latestIds.map(([, id]) => id)), (id) =>
+					getRequestedTypes(octokit, locator, contributor, id),
+				),
+			)
+		).flat(),
+	);
 
-		if (types) {
-			types.push(type);
-		} else {
-			typesByLatestId.set(latestId, [type]);
-		}
+	const remaining = latestIds.filter(
+		([type]) => !requestedTypes.has(type.toLowerCase()),
+	);
+	if (!remaining.length) {
+		core.debug(`${contributor} already has requests for those contributions.`);
+		return;
 	}
 
-	for (const [latestId, types] of typesByLatestId) {
-		await postContributionComment(contributor, latestId, types);
-	}
+	// The all-contributors bot can fail if it receives multiple requests for the
+	// same contributor at once, so all their types go in a single comment.
+	await postContributionComment(
+		contributor,
+		Math.max(...remaining.map(([, id]) => id)),
+		remaining.map(([type]) => type),
+	);
 }

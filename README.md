@@ -22,7 +22,7 @@
 This action will:
 
 1. Ask [`all-contributors-for-repository`](https://github.com/JoshuaKGoldberg/all-contributors-for-repository) to collect the current repository's contributors
-2. Post [`@all-contributors add` bot comments](https://allcontributors.org/docs/en/bot/usage) in the newest issues and PRs for each contributor
+2. Post an [`@all-contributors add` bot comment](https://allcontributors.org/docs/en/bot/usage) for each contributor's missing contributions, in the newest issue or PR for them
 
 > **Warning**
 > This tool only sees contributions that can be detected from the last 500 events in GitHub's API.
