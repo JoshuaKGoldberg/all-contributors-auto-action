@@ -38,6 +38,20 @@ describe(postContributorComments, () => {
 		);
 	});
 
+	it("posts a comment on the latest id when an existing contributor's ids have different digit counts", async () => {
+		await postContributorComments(
+			contributor,
+			{ bug: [1], fix: [99, 100] },
+			{ [contributor]: new Set(["bug"]) },
+		);
+
+		expect(mockPostContributionComment).toHaveBeenCalledExactlyOnceWith(
+			contributor,
+			100,
+			["fix"],
+		);
+	});
+
 	it("posts a single comment for multiple missing contribution types that share the same latest id", async () => {
 		await postContributorComments(
 			contributor,

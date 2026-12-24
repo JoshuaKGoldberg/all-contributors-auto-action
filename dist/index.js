@@ -30865,9 +30865,7 @@ function getMissingContributions(contributor, contributions, existingContributor
     if (!existingContributions) {
         return contributions;
     }
-    return Object.fromEntries(Object.entries(contributions)
-        .filter(([type]) => !existingContributions.has(type))
-        .map(([type, ids]) => [type, Array.from(ids).sort()]));
+    return Object.fromEntries(Object.entries(contributions).filter(([type]) => !existingContributions.has(type)));
 }
 
 
