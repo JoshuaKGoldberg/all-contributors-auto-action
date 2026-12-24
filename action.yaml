@@ -15,31 +15,31 @@ inputs:
   label-accepting-prs:
     default: ~
     description: >
-      Label to indicate an issue is accepting pull requests.
+      Label(s) to indicate an issue is accepting pull requests, one per line.
       Defaults to `status: accepting prs`.
     required: false
   label-type-bug:
     default: ~
     description: >
-      Label to indicate an issue is for a bug.
+      Label(s) to indicate an issue is for a bug, one per line.
       Defaults to `type: bug`.
     required: false
   label-type-docs:
     default: ~
     description: >
-      Label to indicate an issue is for documentation.
+      Label(s) to indicate an issue is for documentation, one per line.
       Defaults to `type: documentation`.
     required: false
   label-type-ideas:
     default: ~
     description: >
-      Label to indicate an issue is for a feature.
+      Label(s) to indicate an issue is for a feature, one per line.
       Defaults to `type: feature`.
     required: false
   label-type-tool:
     default: ~
     description: >
-      Label to indicate an issue is for tooling.
+      Label(s) to indicate an issue is for tooling, one per line.
       Defaults to `area: tooling`.
     required: false
   since:

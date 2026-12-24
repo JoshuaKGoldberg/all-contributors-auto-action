@@ -76,6 +76,12 @@ vi.mock("@actions/github", () => ({
 
 function mockInputs(inputs: Record<string, string>) {
 	vi.mocked(getInput).mockImplementation((name) => inputs[name] ?? "");
+	vi.mocked(getMultilineInput).mockImplementation((name) =>
+		(inputs[name] ?? "")
+			.split("\n")
+			.filter((line) => line !== "")
+			.map((line) => line.trim()),
+	);
 }
 
 describe("end-to-end", () => {
@@ -93,7 +99,6 @@ describe("end-to-end", () => {
 		getAllContributorsForRepositorySpy.mockClear();
 		mockRequest.mockClear();
 		mockInputs({ since: "all" });
-		vi.mocked(getMultilineInput).mockReturnValue([]);
 	});
 
 	it("should correctly call with octokit", async () => {
@@ -181,7 +186,7 @@ describe("end-to-end", () => {
 	});
 
 	it("should call getAllContributorsForRepository with the correct ignoreLogins option", async () => {
-		vi.mocked(getMultilineInput).mockReturnValue(["\\[bot\\]$"]);
+		mockInputs({ "ignored-logins": "\\[bot\\]$", since: "all" });
 
 		process.env.GITHUB_TOKEN = "gh_abc123";
 		process.env.GITHUB_REPOSITORY = mockRepo;
@@ -213,11 +218,33 @@ describe("end-to-end", () => {
 
 		expect(getAllContributorsForRepositorySpy).toHaveBeenCalledWith(
 			expect.objectContaining({
-				labelAcceptingPrs: "help wanted",
-				labelTypeBug: "bug",
-				labelTypeDocs: "documentation",
-				labelTypeIdeas: "enhancement",
-				labelTypeTool: "tooling",
+				labelAcceptingPrs: ["help wanted"],
+				labelTypeBug: ["bug"],
+				labelTypeDocs: ["documentation"],
+				labelTypeIdeas: ["enhancement"],
+				labelTypeTool: ["tooling"],
+			}),
+		);
+	});
+
+	it("should pass each non-blank line as a label when label inputs have multiple lines", async () => {
+		mockInputs({
+			"label-accepting-prs": "good first issue\n  \nhelp wanted\n",
+			"label-type-bug": "bug\nregression",
+			"label-type-docs": "  \n",
+			since: "all",
+		});
+
+		process.env.GITHUB_TOKEN = "gh_abc123";
+		process.env.GITHUB_REPOSITORY = mockRepo;
+
+		await import("./index.ts");
+
+		expect(getAllContributorsForRepositorySpy).toHaveBeenCalledWith(
+			expect.objectContaining({
+				labelAcceptingPrs: ["good first issue", "help wanted"],
+				labelTypeBug: ["bug", "regression"],
+				labelTypeDocs: undefined,
 			}),
 		);
 	});
