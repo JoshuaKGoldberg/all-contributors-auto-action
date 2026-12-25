@@ -1,6 +1,6 @@
 {
 	"name": "all-contributors-auto-action",
-	"version": "0.9.0",
+	"version": "0.9.1",
 	"description": "Fills in missing allcontributors entries for a repository. 👪",
 	"repository": {
 		"type": "git",
