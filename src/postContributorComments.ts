@@ -2,7 +2,7 @@ import * as core from "@actions/core";
 import { ContributorContributions } from "all-contributors-for-repository";
 
 import { locator, octokit } from "./context.ts";
-import { ExistingContributions } from "./getExistingContributors.ts";
+import { ExistingContributors } from "./getExistingContributors.ts";
 import { getMissingContributions } from "./getMissingContributions.ts";
 import { getRequestedTypes } from "./getRequestedTypes.ts";
 import { postContributionComment } from "./postContributionComment.ts";
@@ -10,7 +10,7 @@ import { postContributionComment } from "./postContributionComment.ts";
 export async function postContributorComments(
 	contributor: string,
 	contributions: ContributorContributions,
-	existingContributors: ExistingContributions,
+	existingContributors: ExistingContributors,
 ) {
 	core.debug(
 		`Retrieving missing contributions for contributor: ${contributor}`,
@@ -55,7 +55,9 @@ export async function postContributorComments(
 	// The all-contributors bot can fail if it receives multiple requests for the
 	// same contributor at once, so all their types go in a single comment.
 	await postContributionComment(
-		contributor,
+		// The bot matches logins case-sensitively, so requests with different casing
+		// than the config file can overwrite the contributor's existing contributions.
+		existingContributors[contributor.toLowerCase()]?.login ?? contributor,
 		Math.max(...remaining.map(([, id]) => id)),
 		remaining.map(([type]) => type),
 	);

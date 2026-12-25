@@ -30824,7 +30824,10 @@ async function getExistingContributors(octokit, locator) {
     core/* debug */.Yz(`Retrieved allcontributors config: ${JSON.stringify(allContributorsConfig)}`);
     return Object.fromEntries(allContributorsConfig.contributors?.map((contributor) => [
         contributor.login.toLowerCase(),
-        new Set(contributor.contributions),
+        {
+            contributions: new Set(contributor.contributions),
+            login: contributor.login,
+        },
     ]) ?? []);
 }
 
@@ -30838,11 +30841,11 @@ async function getExistingContributors(octokit, locator) {
 /* harmony export */   g: () => (/* binding */ getMissingContributions)
 /* harmony export */ });
 function getMissingContributions(contributor, contributions, existingContributors) {
-    const existingContributions = existingContributors[contributor.toLowerCase()];
-    if (!existingContributions) {
+    const existing = existingContributors[contributor.toLowerCase()];
+    if (!existing) {
         return contributions;
     }
-    return Object.fromEntries(Object.entries(contributions).filter(([type]) => !existingContributions.has(type)));
+    return Object.fromEntries(Object.entries(contributions).filter(([type]) => !existing.contributions.has(type)));
 }
 
 
@@ -31014,7 +31017,10 @@ async function postContributorComments(contributor, contributions, existingContr
     }
     // The all-contributors bot can fail if it receives multiple requests for the
     // same contributor at once, so all their types go in a single comment.
-    await (0,_postContributionComment_js__WEBPACK_IMPORTED_MODULE_4__/* .postContributionComment */ .A)(contributor, Math.max(...remaining.map(([, id]) => id)), remaining.map(([type]) => type));
+    await (0,_postContributionComment_js__WEBPACK_IMPORTED_MODULE_4__/* .postContributionComment */ .A)(
+    // The bot matches logins case-sensitively, so requests with different casing
+    // than the config file can overwrite the contributor's existing contributions.
+    existingContributors[contributor.toLowerCase()]?.login ?? contributor, Math.max(...remaining.map(([, id]) => id)), remaining.map(([type]) => type));
 }
 
 __webpack_async_result__();

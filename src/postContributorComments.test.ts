@@ -64,7 +64,12 @@ describe(postContributorComments, () => {
 		await postContributorComments(
 			contributor,
 			{ bug: [1], fix: [99, 100] },
-			{ [contributor.toLowerCase()]: new Set(["bug"]) },
+			{
+				[contributor.toLowerCase()]: {
+					contributions: new Set(["bug"]),
+					login: contributor,
+				},
+			},
 		);
 
 		expect(mockPostContributionComment).toHaveBeenCalledExactlyOnceWith(
@@ -106,6 +111,25 @@ describe(postContributorComments, () => {
 			contributor,
 			333,
 			["bug", "maintenance", "tool"],
+		);
+	});
+
+	it("requests an existing contributor with the login casing from the config file", async () => {
+		await postContributorComments(
+			contributor,
+			{ bug: [111], code: [222] },
+			{
+				"test-contributor": {
+					contributions: new Set(["bug"]),
+					login: "test-CONTRIBUTOR",
+				},
+			},
+		);
+
+		expect(mockPostContributionComment).toHaveBeenCalledExactlyOnceWith(
+			"test-CONTRIBUTOR",
+			222,
+			["code"],
 		);
 	});
 

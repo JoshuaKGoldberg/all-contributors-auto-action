@@ -17,7 +17,7 @@ describe(getMissingContributions, () => {
 		const contributions = { bug: [123], tool: [456] };
 
 		const actual = getMissingContributions("Abc123", contributions, {
-			[contributor]: new Set(["bug"]),
+			[contributor]: { contributions: new Set(["bug"]), login: contributor },
 		});
 
 		expect(actual).toEqual({ tool: [456] });
@@ -27,7 +27,7 @@ describe(getMissingContributions, () => {
 		const contributions = { bug: [123], tool: [99, 100] };
 
 		const actual = getMissingContributions(contributor, contributions, {
-			[contributor]: new Set(["bug"]),
+			[contributor]: { contributions: new Set(["bug"]), login: contributor },
 		});
 
 		expect(actual).toEqual({ tool: [99, 100] });
