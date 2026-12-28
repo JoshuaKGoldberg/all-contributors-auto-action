@@ -12,6 +12,34 @@ inputs:
       Powered by `all-contributors-for-repository`, which comes with its own
       set of reasonable defaults (e.g. `\[bot\]$`).
     required: false
+  issue-type-bug:
+    default: ~
+    description: >
+      Issue type(s) to indicate an issue is for a bug, one per line.
+      Matches in addition to `label-type-bug`.
+      Defaults to `Bug`.
+    required: false
+  issue-type-docs:
+    default: ~
+    description: >
+      Issue type(s) to indicate an issue is for documentation, one per line.
+      Matches in addition to `label-type-docs`.
+      Has no default.
+    required: false
+  issue-type-ideas:
+    default: ~
+    description: >
+      Issue type(s) to indicate an issue is for a feature, one per line.
+      Matches in addition to `label-type-ideas`.
+      Defaults to `Feature`.
+    required: false
+  issue-type-tool:
+    default: ~
+    description: >
+      Issue type(s) to indicate an issue is for tooling, one per line.
+      Matches in addition to `label-type-tool`.
+      Has no default.
+    required: false
   label-accepting-prs:
     default: ~
     description: >

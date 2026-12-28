@@ -138,6 +138,35 @@ jobs:
             -it$
 ```
 
+#### `issue-type-*`
+
+Names of the [issue types](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types) used to detect contributions, for repositories that use them in place of `label-type-*` labels.
+The author of an issue is credited with a contribution type when it has both a `label-accepting-prs` label and one of that type's issue types.
+
+| Input              | Contribution | Default   |
+| ------------------ | ------------ | --------- |
+| `issue-type-bug`   | `bug`        | `Bug`     |
+| `issue-type-docs`  | `doc`        | _(none)_  |
+| `issue-type-ideas` | `ideas`      | `Feature` |
+| `issue-type-tool`  | `tool`       | _(none)_  |
+
+Each input takes one or more issue type names, one per line, which should match the types' names exactly, including casing.
+Any input that isn't provided, or is blank, uses its default.
+Issues that match a `label-type-*` label are still credited as well.
+
+For example, to also detect contributions from custom issue types:
+
+```yml
+- uses: JoshuaKGoldberg/all-contributors-auto-action@v0.9.1
+  env:
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  with:
+    issue-type-docs: Documentation
+    issue-type-ideas: |
+      Feature
+      Idea
+```
+
 #### `label-*`
 
 Names of the labels used to detect contributions.
