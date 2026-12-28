@@ -14,13 +14,13 @@ const ignoredLogins = ignoredLoginsRaw.map(
 	(rawInput) => new RegExp(rawInput, "i"),
 );
 
-function getLabelsInput(name: string) {
+function getNamesInput(name: string) {
 	// Lines with only whitespace become empty strings, which as the accepting PRs
 	// label would match every issue
-	const labels = core.getMultilineInput(name).filter(Boolean);
+	const names = core.getMultilineInput(name).filter(Boolean);
 
 	// Empty arrays would override the package's defaults
-	return labels.length ? labels : undefined;
+	return names.length ? names : undefined;
 }
 
 const since = await resolveSince(
@@ -38,11 +38,15 @@ const contributors = await getAllContributorsForRepository({
 	auth: githubToken,
 	// Don't include at all, if no option was provided, so we fall back to defaults
 	...(ignoredLogins.length ? { ignoredLogins } : {}),
-	labelAcceptingPrs: getLabelsInput("label-accepting-prs"),
-	labelTypeBug: getLabelsInput("label-type-bug"),
-	labelTypeDocs: getLabelsInput("label-type-docs"),
-	labelTypeIdeas: getLabelsInput("label-type-ideas"),
-	labelTypeTool: getLabelsInput("label-type-tool"),
+	issueTypeBug: getNamesInput("issue-type-bug"),
+	issueTypeDocs: getNamesInput("issue-type-docs"),
+	issueTypeIdeas: getNamesInput("issue-type-ideas"),
+	issueTypeTool: getNamesInput("issue-type-tool"),
+	labelAcceptingPrs: getNamesInput("label-accepting-prs"),
+	labelTypeBug: getNamesInput("label-type-bug"),
+	labelTypeDocs: getNamesInput("label-type-docs"),
+	labelTypeIdeas: getNamesInput("label-type-ideas"),
+	labelTypeTool: getNamesInput("label-type-tool"),
 	since,
 	...locator,
 });

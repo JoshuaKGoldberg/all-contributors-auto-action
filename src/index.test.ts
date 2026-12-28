@@ -266,6 +266,46 @@ describe("end-to-end", () => {
 		);
 	});
 
+	it("should pass issue type options when issue type inputs are provided", async () => {
+		mockInputs({
+			"issue-type-bug": "Bug",
+			"issue-type-docs": "Documentation",
+			"issue-type-ideas": "Feature\n  \nIdea\n",
+			"issue-type-tool": "Tooling",
+			since: "all",
+		});
+
+		process.env.GITHUB_TOKEN = "gh_abc123";
+		process.env.GITHUB_REPOSITORY = mockRepo;
+
+		await import("./index.ts");
+
+		expect(getAllContributorsForRepositorySpy).toHaveBeenCalledWith(
+			expect.objectContaining({
+				issueTypeBug: ["Bug"],
+				issueTypeDocs: ["Documentation"],
+				issueTypeIdeas: ["Feature", "Idea"],
+				issueTypeTool: ["Tooling"],
+			}),
+		);
+	});
+
+	it("should leave issue type options undefined when issue type inputs are not provided", async () => {
+		process.env.GITHUB_TOKEN = "gh_abc123";
+		process.env.GITHUB_REPOSITORY = mockRepo;
+
+		await import("./index.ts");
+
+		expect(getAllContributorsForRepositorySpy).toHaveBeenCalledWith(
+			expect.objectContaining({
+				issueTypeBug: undefined,
+				issueTypeDocs: undefined,
+				issueTypeIdeas: undefined,
+				issueTypeTool: undefined,
+			}),
+		);
+	});
+
 	it("should not pass since when the since input is 'all'", async () => {
 		process.env.GITHUB_TOKEN = "gh_abc123";
 		process.env.GITHUB_REPOSITORY = mockRepo;

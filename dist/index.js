@@ -30979,7 +30979,7 @@ async function getRequestedTypes(octokit, locator, contributor, id) {
 __nccwpck_require__.a(module, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __nccwpck_require__(8830);
 /* harmony import */ var _actions_github__WEBPACK_IMPORTED_MODULE_1__ = __nccwpck_require__(5291);
-/* harmony import */ var all_contributors_for_repository__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(3740);
+/* harmony import */ var all_contributors_for_repository__WEBPACK_IMPORTED_MODULE_4__ = __nccwpck_require__(5710);
 /* harmony import */ var _context_js__WEBPACK_IMPORTED_MODULE_3__ = __nccwpck_require__(3933);
 /* harmony import */ var _getExistingContributors_js__WEBPACK_IMPORTED_MODULE_5__ = __nccwpck_require__(9480);
 /* harmony import */ var _postContributorComments_js__WEBPACK_IMPORTED_MODULE_6__ = __nccwpck_require__(5359);
@@ -30996,12 +30996,12 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_con
 _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz("About to retrieve contributors...");
 const ignoredLoginsRaw = _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getMultilineInput */ .q3("ignored-logins");
 const ignoredLogins = ignoredLoginsRaw.map((rawInput) => new RegExp(rawInput, "i"));
-function getLabelsInput(name) {
+function getNamesInput(name) {
     // Lines with only whitespace become empty strings, which as the accepting PRs
     // label would match every issue
-    const labels = _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getMultilineInput */ .q3(name).filter(Boolean);
+    const names = _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getMultilineInput */ .q3(name).filter(Boolean);
     // Empty arrays would override the package's defaults
-    return labels.length ? labels : undefined;
+    return names.length ? names : undefined;
 }
 const since = await (0,_resolveSince_js__WEBPACK_IMPORTED_MODULE_2__/* .resolveSince */ .h)(_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .getInput */ .V4("since"), _context_js__WEBPACK_IMPORTED_MODULE_3__/* .octokit */ .A8, _context_js__WEBPACK_IMPORTED_MODULE_3__/* .locator */ .fl, _actions_github__WEBPACK_IMPORTED_MODULE_1__/* .context */ ._.runId);
 _actions_core__WEBPACK_IMPORTED_MODULE_0__/* .debug */ .Yz(`Looking for contributions since: ${since?.toISOString() ?? "(all history)"}`);
@@ -31009,11 +31009,15 @@ const contributors = await (0,all_contributors_for_repository__WEBPACK_IMPORTED_
     auth: _context_js__WEBPACK_IMPORTED_MODULE_3__/* .githubToken */ .bU,
     // Don't include at all, if no option was provided, so we fall back to defaults
     ...(ignoredLogins.length ? { ignoredLogins } : {}),
-    labelAcceptingPrs: getLabelsInput("label-accepting-prs"),
-    labelTypeBug: getLabelsInput("label-type-bug"),
-    labelTypeDocs: getLabelsInput("label-type-docs"),
-    labelTypeIdeas: getLabelsInput("label-type-ideas"),
-    labelTypeTool: getLabelsInput("label-type-tool"),
+    issueTypeBug: getNamesInput("issue-type-bug"),
+    issueTypeDocs: getNamesInput("issue-type-docs"),
+    issueTypeIdeas: getNamesInput("issue-type-ideas"),
+    issueTypeTool: getNamesInput("issue-type-tool"),
+    labelAcceptingPrs: getNamesInput("label-accepting-prs"),
+    labelTypeBug: getNamesInput("label-type-bug"),
+    labelTypeDocs: getNamesInput("label-type-docs"),
+    labelTypeIdeas: getNamesInput("label-type-ideas"),
+    labelTypeTool: getNamesInput("label-type-tool"),
     since,
     ..._context_js__WEBPACK_IMPORTED_MODULE_3__/* .locator */ .fl,
 });
@@ -39502,7 +39506,7 @@ var request = dist_bundle_withDefaults(endpoint, defaults_default);
 
 /***/ }),
 
-/***/ 3740:
+/***/ 5710:
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -39531,19 +39535,36 @@ function descriptionToCoAuthors(description) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/adding/addAcceptedIssues.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/adding/addAcceptedIssues.js
 
 // src/collect/adding/addAcceptedIssues.ts
 function addAcceptedIssues(acceptedIssues, contributors, options) {
 	for (const acceptedIssue of acceptedIssues) {
 		const labels = acceptedIssue.labels.map((label) => typeof label === "string" ? label : label.name);
-		for (const [labelTypes, contribution] of [
-			[options.labelTypeBug, "bug"],
-			[options.labelTypeDocs, "doc"],
-			[options.labelTypeIdeas, "ideas"],
-			[options.labelTypeTool, "tool"]
+		const issueType = acceptedIssue.type?.name;
+		for (const [labelTypes, issueTypes, contribution] of [
+			[
+				options.labelTypeBug,
+				options.issueTypeBug,
+				"bug"
+			],
+			[
+				options.labelTypeDocs,
+				options.issueTypeDocs,
+				"doc"
+			],
+			[
+				options.labelTypeIdeas,
+				options.issueTypeIdeas,
+				"ideas"
+			],
+			[
+				options.labelTypeTool,
+				options.issueTypeTool,
+				"tool"
+			]
 		]) {
-			if (!labelTypes.some((labelType) => labels.includes(labelType))) continue;
+			if (!labelTypes.some((labelType) => labels.includes(labelType)) && !(issueType && issueTypes.includes(issueType))) continue;
 			const logins = [];
 			if (acceptedIssue.user) logins.push(acceptedIssue.user.login);
 			if (acceptedIssue.body) for (const coAuthor of descriptionToCoAuthors(acceptedIssue.body)) logins.push(coAuthor.username);
@@ -39553,7 +39574,7 @@ function addAcceptedIssues(acceptedIssues, contributors, options) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/parsing/parseMergedPullAuthors.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/parsing/parseMergedPullAuthors.js
 
 // src/collect/parsing/parseMergedPullAuthors.ts
 async function parseMergedPullAuthors(mergedPull, cachingCoAuthorToUsername) {
@@ -40121,7 +40142,7 @@ function parseCommitsStream(options = {}) {
 
 
 //# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiaW5kZXguanMiLCJzb3VyY2VSb290IjoiIiwic291cmNlcyI6WyIuLi9zcmMvaW5kZXgudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQ0EsY0FBYyxtQkFBbUIsQ0FBQTtBQUNqQyxjQUFjLGFBQWEsQ0FBQSJ9
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/parsing/parseMergedPullType.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/parsing/parseMergedPullType.js
 
 // src/collect/parsing/parseMergedPullType.ts
 const allContributorsTypes = /* @__PURE__ */ new Map([
@@ -48180,7 +48201,7 @@ function createCachingCoAuthorToUsername({ fetcher = new Octokit() } = {}) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/adding/addMergedPulls.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/adding/addMergedPulls.js
 
 
 
@@ -48216,7 +48237,7 @@ async function retrieveAuthSafe(provided) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/api.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/api.js
 
 // src/collect/api.ts
 const maxPages = 10;
@@ -48242,7 +48263,7 @@ function isBefore(timestamp, since) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectAcceptedIssues.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/collecting/collectAcceptedIssues.js
 
 // src/collect/collecting/collectAcceptedIssues.ts
 async function collectAcceptedIssues(defaults, octokit, labelsAcceptingPrs, since) {
@@ -48256,7 +48277,7 @@ async function collectAcceptedIssues(defaults, octokit, labelsAcceptingPrs, sinc
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectIssueEvents.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/collecting/collectIssueEvents.js
 
 // src/collect/collecting/collectIssueEvents.ts
 const relevantIssueEvents = /* @__PURE__ */ new Set([
@@ -48277,7 +48298,7 @@ async function collectIssueEvents(defaults, octokit, since) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectMergedPulls.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/collecting/collectMergedPulls.js
 
 // src/collect/collecting/collectMergedPulls.ts
 async function collectMergedPulls(defaults, octokit, since) {
@@ -48294,7 +48315,7 @@ async function collectMergedPulls(defaults, octokit, since) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/collecting/collectRepoEvents.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/collecting/collectRepoEvents.js
 
 // src/collect/collecting/collectRepoEvents.ts
 async function collectRepoEvents(defaults, octokit, since) {
@@ -48308,7 +48329,7 @@ async function collectRepoEvents(defaults, octokit, since) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/Contributor.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/Contributor.js
 // src/Contributor.ts
 var Contributor = class {
 	contributions = {};
@@ -48318,7 +48339,7 @@ var Contributor = class {
 };
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/ContributorsCollection.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/ContributorsCollection.js
 
 // src/ContributorsCollection.ts
 var ContributorsCollection = class {
@@ -48346,14 +48367,14 @@ var ContributorsCollection = class {
 };
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/processing/repoEventIsPullRequestReviewEvent.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/processing/repoEventIsPullRequestReviewEvent.js
 // src/collect/processing/repoEventIsPullRequestReviewEvent.ts
 function repoEventIsPullRequestReviewEvent(repoEvent) {
 	return repoEvent.type === "PullRequestReviewEvent" && !!repoEvent.issue?.number;
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/processing/processContributors.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/processing/processContributors.js
 
 
 // src/collect/processing/processContributors.ts
@@ -48375,7 +48396,7 @@ function getMaintainerLogin(issueEvent) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/collect/index.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/collect/index.js
 
 
 
@@ -48409,7 +48430,7 @@ async function collect(options) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/options.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/options.js
 // src/options.ts
 const options_defaultOptions = {
 	ignoredLogins: [
@@ -48420,6 +48441,10 @@ const options_defaultOptions = {
 		/^github-actions$/i,
 		/^renovate$/i
 	],
+	issueTypeBug: "Bug",
+	issueTypeDocs: [],
+	issueTypeIdeas: "Feature",
+	issueTypeTool: [],
 	labelAcceptingPrs: "status: accepting prs",
 	labelTypeBug: "type: bug",
 	labelTypeDocs: "type: documentation",
@@ -48430,6 +48455,10 @@ function fillInOptions(rawOptions) {
 	return {
 		auth: rawOptions.auth,
 		ignoredLogins: rawOptions.ignoredLogins ?? options_defaultOptions.ignoredLogins,
+		issueTypeBug: toArray(rawOptions.issueTypeBug ?? options_defaultOptions.issueTypeBug),
+		issueTypeDocs: toArray(rawOptions.issueTypeDocs ?? options_defaultOptions.issueTypeDocs),
+		issueTypeIdeas: toArray(rawOptions.issueTypeIdeas ?? options_defaultOptions.issueTypeIdeas),
+		issueTypeTool: toArray(rawOptions.issueTypeTool ?? options_defaultOptions.issueTypeTool),
 		labelAcceptingPrs: toArray(rawOptions.labelAcceptingPrs ?? options_defaultOptions.labelAcceptingPrs),
 		labelTypeBug: toArray(rawOptions.labelTypeBug ?? options_defaultOptions.labelTypeBug),
 		labelTypeDocs: toArray(rawOptions.labelTypeDocs ?? options_defaultOptions.labelTypeDocs),
@@ -48445,7 +48474,7 @@ function toArray(value) {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.1.1/node_modules/all-contributors-for-repository/dist/getAllContributorsForRepository.js
+;// CONCATENATED MODULE: ./node_modules/.pnpm/all-contributors-for-repository@1.2.0/node_modules/all-contributors-for-repository/dist/getAllContributorsForRepository.js
 
 
 // src/getAllContributorsForRepository.ts
